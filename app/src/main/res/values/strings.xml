@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">SkifApp</string>
+
+    <string name="details">Details</string>
+    <string name="home">Home</string>
+    <string name="email">Email</string>
+    <string name="phone">Phone</string>
+    <string name="address">Address</string>
+    <string name="birthday">Birthday</string>
+    <string name="country">Country</string>
+    <string name="retry">Retry</string>
+    <string name="back">Back</string>
+    <string name="user_details">User Details</string>
+    <string name="last_known_location">Last known location:</string>
+
+    <!-- Error Messages -->
+    <string name="error_no_internet">No internet connection</string>
+    <string name="error_timeout">Connection timeout</string>
+    <string name="error_server_unavailable">Server is unavailable</string>
+    <string name="error_http">Server error: %1$d</string>
+    <string name="error_serialization">Data processing error</string>
+    <string name="error_unexpected">Something went wrong</string>
+    <string name="error_user_not_found">User not found</string>
+</resources>
