@@ -112,8 +112,3 @@ GitHub Actions workflow (`.github/workflows/pr-checks.yml`) runs on every pull r
 2. **Unit Tests** — `./gradlew test` (runs only after lint passes, uploads reports on failure)
 
 Both jobs use Gradle caching and concurrency control to cancel outdated runs.
-
-## Git Hooks
-
-A `pre-push` hook runs `./gradlew lint` before every push. If lint fails, the push is blocked.
-
