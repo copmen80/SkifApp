@@ -18,9 +18,10 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): AppDatabase {
-        return Room.inMemoryDatabaseBuilder(
+        return Room.databaseBuilder(
             context,
-            AppDatabase::class.java
+            AppDatabase::class.java,
+            "skif_app_db"
         ).build()
     }
 
