@@ -1,5 +1,6 @@
 package com.skif.app.ui.detail
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.skif.app.domain.model.DetailUserModel
@@ -21,19 +22,30 @@ sealed interface DetailUiState {
 
 @HiltViewModel
 class DetailViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
     private val getUserDetailsUseCase: GetUserDetailsUseCase
 ) : ViewModel() {
 
+    private val userId: String = checkNotNull(savedStateHandle["id"])
     private val _uiState = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
     val uiState: StateFlow<DetailUiState> = _uiState.asStateFlow()
 
-    fun loadUserDetails(userId: String) {
+    init {
+        loadUserDetails()
+    }
+
+    fun retry() {
+        loadUserDetails()
+    }
+
+    fun loadUserDetails() {
         viewModelScope.launch {
             _uiState.value = DetailUiState.Loading
             when (val result = getUserDetailsUseCase(userId)) {
                 is DataResult.Success -> {
                     _uiState.value = DetailUiState.Success(result.data)
                 }
+
                 is DataResult.Failure -> {
                     _uiState.value = DetailUiState.Error(result.error)
                 }

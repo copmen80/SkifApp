@@ -10,18 +10,18 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.skif.app.R
 import com.skif.app.util.ui.ErrorScreen
 import com.skif.app.util.ui.LoadingScreen
 import com.skif.app.ui.home.items.HomeUserItem
-import com.skif.app.ui.navigation.AppScreens
+import com.skif.app.ui.navigation.Details
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -29,7 +29,8 @@ fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
     navController: NavController
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
 
     Scaffold(
         topBar = {
@@ -40,7 +41,8 @@ fun HomeScreen(
             uiState = uiState,
             onRetry = viewModel::loadUserData,
             onUserClick = { user ->
-                navController.navigate(AppScreens.Details.passId(user.id))
+                navController.navigate(Details(id = user.id))
+
             },
             modifier = Modifier.padding(paddingValues)
         )
@@ -72,8 +74,8 @@ fun HomeContent(
                 modifier = modifier.fillMaxSize(),
                 contentPadding = PaddingValues(vertical = 8.dp)
             ) {
-                items(uiState.users) { user ->
-                    HomeUserItem(
+                items(uiState.users, key = { it.id }) { user ->
+                HomeUserItem(
                         homeUserModel = user,
                         onClick = { onUserClick(user) }
                     )

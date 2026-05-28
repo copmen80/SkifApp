@@ -21,11 +21,12 @@ fun AppNavGraph() {
             color = MaterialTheme.colorScheme.background
         ) {
             val navController = rememberNavController()
-            NavHost(navController = navController, startDestination = AppScreens.Home.route) {
-                composable(AppScreens.Home.route) { HomeScreen(navController = navController) }
-                composable(AppScreens.Details.route) { backStackEntry ->
-                    val id = backStackEntry.arguments?.getString("id") ?: ""
-                    DetailScreen(id = id, navController = navController)
+            NavHost(navController = navController, startDestination = Home) {
+                composable<Home> {
+                    HomeScreen(navController = navController)
+                }
+                composable<Details> {
+                    DetailScreen(navController = navController)
                 }
             }
         }

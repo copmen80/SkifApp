@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import com.skif.app.domain.model.DetailUserModel
@@ -28,15 +29,10 @@ import com.skif.app.R
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailScreen(
-    id: String,
     navController: NavController,
     viewModel: DetailViewModel = hiltViewModel()
 ) {
-    val uiState by viewModel.uiState.collectAsState()
-
-    LaunchedEffect(id) {
-        viewModel.loadUserDetails(id)
-    }
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
@@ -59,7 +55,7 @@ fun DetailScreen(
                 is DetailUiState.Loading -> LoadingScreen()
                 is DetailUiState.Error -> ErrorScreen(
                     error = state.error,
-                    onRetry = { viewModel.loadUserDetails(id) }
+                    onRetry = { viewModel.retry() }
                 )
 
                 is DetailUiState.Success -> DetailContent(state.user)
